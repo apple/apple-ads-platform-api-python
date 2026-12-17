@@ -20,21 +20,20 @@ from enum import Enum
 from typing_extensions import Self
 
 
-class ReportingAdChannelType(str, Enum):
+class LowVolumeSearchTermGranularity(str, Enum):
     """
-    Channel type for a reporting campaign's ads.
+    WEEKLY_SUN_SAT: fixed weekly aggregation (Sunday-Saturday). A week is returned when its Sunday falls inside the time range. 
     """
 
     """
     allowed enum values
     """
-    SEARCH = 'SEARCH'
-    DISPLAY = 'DISPLAY'
+    WEEKLY_SUN_SAT = 'WEEKLY_SUN_SAT'
     UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
-        """Create an instance of ReportingAdChannelType from a JSON string"""
+        """Create an instance of LowVolumeSearchTermGranularity from a JSON string"""
         return cls(json.loads(json_str))
 
     @classmethod

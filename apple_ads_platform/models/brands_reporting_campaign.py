@@ -27,7 +27,6 @@ from apple_ads_platform.models.campaign_status import CampaignStatus
 from apple_ads_platform.models.campaign_system_status import CampaignSystemStatus
 from apple_ads_platform.models.campaign_system_status_reason import CampaignSystemStatusReason
 from apple_ads_platform.models.promoted_object import PromotedObject
-from apple_ads_platform.models.reporting_ad_channel_type import ReportingAdChannelType
 from apple_ads_platform.models.reporting_bid_strategy import ReportingBidStrategy
 from apple_ads_platform.models.reporting_billing_event import ReportingBillingEvent
 from apple_ads_platform.models.reporting_money import ReportingMoney
@@ -59,13 +58,12 @@ class BrandsReportingCampaign(BaseModel):
     targeting: Optional[BrandsTargetingProjection] = None
     lifetime_budget: Optional[ReportingMoney] = Field(default=None, alias="lifetimeBudget")
     daily_budget: Optional[ReportingMoney] = Field(default=None, alias="dailyBudget")
-    ad_channel_type: Optional[ReportingAdChannelType] = Field(default=None, alias="adChannelType")
     bid_strategy: Optional[ReportingBidStrategy] = Field(default=None, alias="bidStrategy")
     device_class: Optional[StrictStr] = Field(default=None, description="Device class groupBy dimension value.", alias="deviceClass")
     location_id: Optional[StrictStr] = Field(default=None, description="Location ID groupBy dimension value.", alias="locationId")
     supply_placement: Optional[StrictStr] = Field(default=None, description="Supply placement groupBy dimension value.", alias="supplyPlacement")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "promotedObject", "promotedObjectType", "promotedObjectId", "name", "status", "deleted", "displayStatus", "modificationTime", "creationTime", "adAccountId", "systemStatus", "systemStatusReasons", "startTime", "endTime", "billingEvent", "systemStatusLimitingReasons", "targeting", "lifetimeBudget", "dailyBudget", "adChannelType", "bidStrategy", "deviceClass", "locationId", "supplyPlacement"]
+    __properties: ClassVar[List[str]] = ["id", "promotedObject", "promotedObjectType", "promotedObjectId", "name", "status", "deleted", "displayStatus", "modificationTime", "creationTime", "adAccountId", "systemStatus", "systemStatusReasons", "startTime", "endTime", "billingEvent", "systemStatusLimitingReasons", "targeting", "lifetimeBudget", "dailyBudget", "bidStrategy", "deviceClass", "locationId", "supplyPlacement"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -160,7 +158,6 @@ class BrandsReportingCampaign(BaseModel):
             "targeting": BrandsTargetingProjection.from_dict(obj["targeting"]) if obj.get("targeting") is not None else None,
             "lifetimeBudget": ReportingMoney.from_dict(obj["lifetimeBudget"]) if obj.get("lifetimeBudget") is not None else None,
             "dailyBudget": ReportingMoney.from_dict(obj["dailyBudget"]) if obj.get("dailyBudget") is not None else None,
-            "adChannelType": obj.get("adChannelType"),
             "bidStrategy": ReportingBidStrategy.from_dict(obj["bidStrategy"]) if obj.get("bidStrategy") is not None else None,
             "deviceClass": obj.get("deviceClass"),
             "locationId": obj.get("locationId"),

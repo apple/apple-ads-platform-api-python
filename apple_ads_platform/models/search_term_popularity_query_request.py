@@ -19,7 +19,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from apple_ads_platform.models.filter import Filter
 from apple_ads_platform.models.request_pagination import RequestPagination
@@ -33,12 +33,21 @@ class SearchTermPopularityQueryRequest(BaseModel):
     """
     Request body for the search term popularity query endpoint. Timezone is fixed to UTC. 
     """ # noqa: E501
+    fields: List[StrictStr] = Field(description="Fields to include in each response row. Mandatory fields (countryOrRegion, genre, searchTerm, and the date field for the selected granularity) are always returned regardless of this array. Optional fields: rankInGenre, searchPopularityInGenre, searchPopularity1to100, searchPopularity1to5. ")
     filters: Optional[List[Filter]] = Field(default=None, description="Filter conditions to narrow results.")
     sorting: Optional[List[Sorting]] = Field(default=None, description="Sort criteria. Maximum 2 sort fields. Default genre ASC, rankInGenre ASC.")
     time_range: SearchTermPopularityTimeRange = Field(alias="timeRange")
     pagination: Optional[RequestPagination] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["filters", "sorting", "timeRange", "pagination"]
+    __properties: ClassVar[List[str]] = ["fields", "filters", "sorting", "timeRange", "pagination"]
+
+    @field_validator('fields')
+    def fields_validate_enum(cls, value):
+        """Validates the enum"""
+        for i in value:
+            if i not in set(['countryOrRegion', 'genre', 'searchTerm', 'rankInGenre', 'searchPopularityInGenre', 'searchPopularity1to100', 'searchPopularity1to5', 'unknown_default_open_api']):
+                raise ValueError("each list item must be one of ('countryOrRegion', 'genre', 'searchTerm', 'rankInGenre', 'searchPopularityInGenre', 'searchPopularity1to100', 'searchPopularity1to5', 'unknown_default_open_api')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -118,6 +127,7 @@ class SearchTermPopularityQueryRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "fields": obj.get("fields"),
             "filters": [Filter.from_dict(_item) for _item in obj["filters"]] if obj.get("filters") is not None else None,
             "sorting": [Sorting.from_dict(_item) for _item in obj["sorting"]] if obj.get("sorting") is not None else None,
             "timeRange": SearchTermPopularityTimeRange.from_dict(obj["timeRange"]) if obj.get("timeRange") is not None else None,

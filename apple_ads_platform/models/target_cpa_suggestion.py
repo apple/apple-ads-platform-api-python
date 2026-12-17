@@ -31,11 +31,11 @@ class TargetCpaSuggestion(BaseModel):
     Suggested target CPA for a campaign based on historical performance and market conditions
     """ # noqa: E501
     promoted_object_id: Optional[StrictStr] = Field(default=None, description="Campaign or app identifier", alias="promotedObjectId")
-    country_or_region: Optional[List[StrictStr]] = Field(default=None, description="Country or region for this suggestion", alias="countryOrRegion")
+    countries_or_regions: Optional[List[StrictStr]] = Field(default=None, description="Country or region for this suggestion", alias="countriesOrRegions")
     suggested_target_cpa: Optional[RecommendationMoney] = Field(default=None, alias="suggestedTargetCPA")
     app_category: Optional[StrictStr] = Field(default=None, description="App category", alias="appCategory")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["promotedObjectId", "countryOrRegion", "suggestedTargetCPA", "appCategory"]
+    __properties: ClassVar[List[str]] = ["promotedObjectId", "countriesOrRegions", "suggestedTargetCPA", "appCategory"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,7 +99,7 @@ class TargetCpaSuggestion(BaseModel):
 
         _obj = cls.model_validate({
             "promotedObjectId": obj.get("promotedObjectId"),
-            "countryOrRegion": obj.get("countryOrRegion"),
+            "countriesOrRegions": obj.get("countriesOrRegions"),
             "suggestedTargetCPA": RecommendationMoney.from_dict(obj["suggestedTargetCPA"]) if obj.get("suggestedTargetCPA") is not None else None,
             "appCategory": obj.get("appCategory")
         })
