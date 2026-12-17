@@ -27,7 +27,6 @@ from apple_ads_platform.models.campaign_status import CampaignStatus
 from apple_ads_platform.models.campaign_system_status import CampaignSystemStatus
 from apple_ads_platform.models.campaign_system_status_reason import CampaignSystemStatusReason
 from apple_ads_platform.models.promoted_object import PromotedObject
-from apple_ads_platform.models.reporting_ad_channel_type import ReportingAdChannelType
 from apple_ads_platform.models.reporting_bid_strategy import ReportingBidStrategy
 from apple_ads_platform.models.reporting_billing_event import ReportingBillingEvent
 from apple_ads_platform.models.reporting_money import ReportingMoney
@@ -59,7 +58,6 @@ class AppsReportingCampaign(BaseModel):
     targeting: Optional[AppsTargetingProjection] = None
     lifetime_budget: Optional[ReportingMoney] = Field(default=None, alias="lifetimeBudget")
     daily_budget: Optional[ReportingMoney] = Field(default=None, alias="dailyBudget")
-    ad_channel_type: Optional[ReportingAdChannelType] = Field(default=None, alias="adChannelType")
     bid_strategy: Optional[ReportingBidStrategy] = Field(default=None, alias="bidStrategy")
     country_or_region: Optional[StrictStr] = Field(default=None, description="Country or region groupBy dimension value.", alias="countryOrRegion")
     device_class: Optional[StrictStr] = Field(default=None, description="Device class groupBy dimension value.", alias="deviceClass")
@@ -69,7 +67,7 @@ class AppsReportingCampaign(BaseModel):
     country_code: Optional[StrictStr] = Field(default=None, description="Country code groupBy dimension value.", alias="countryCode")
     admin_area: Optional[StrictStr] = Field(default=None, description="Administrative area groupBy dimension value.", alias="adminArea")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "promotedObject", "promotedObjectType", "promotedObjectId", "name", "status", "deleted", "displayStatus", "modificationTime", "creationTime", "adAccountId", "systemStatus", "systemStatusReasons", "startTime", "endTime", "billingEvent", "systemStatusLimitingReasons", "targeting", "lifetimeBudget", "dailyBudget", "adChannelType", "bidStrategy", "countryOrRegion", "deviceClass", "gender", "ageRange", "locality", "countryCode", "adminArea"]
+    __properties: ClassVar[List[str]] = ["id", "promotedObject", "promotedObjectType", "promotedObjectId", "name", "status", "deleted", "displayStatus", "modificationTime", "creationTime", "adAccountId", "systemStatus", "systemStatusReasons", "startTime", "endTime", "billingEvent", "systemStatusLimitingReasons", "targeting", "lifetimeBudget", "dailyBudget", "bidStrategy", "countryOrRegion", "deviceClass", "gender", "ageRange", "locality", "countryCode", "adminArea"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -164,7 +162,6 @@ class AppsReportingCampaign(BaseModel):
             "targeting": AppsTargetingProjection.from_dict(obj["targeting"]) if obj.get("targeting") is not None else None,
             "lifetimeBudget": ReportingMoney.from_dict(obj["lifetimeBudget"]) if obj.get("lifetimeBudget") is not None else None,
             "dailyBudget": ReportingMoney.from_dict(obj["dailyBudget"]) if obj.get("dailyBudget") is not None else None,
-            "adChannelType": obj.get("adChannelType"),
             "bidStrategy": ReportingBidStrategy.from_dict(obj["bidStrategy"]) if obj.get("bidStrategy") is not None else None,
             "countryOrRegion": obj.get("countryOrRegion"),
             "deviceClass": obj.get("deviceClass"),

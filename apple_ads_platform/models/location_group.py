@@ -45,10 +45,11 @@ class LocationGroup(BaseModel):
     location_ids: Optional[List[StrictStr]] = Field(default=None, description="Location identifiers for STATIC type", alias="locationIds")
     is_all_locations_group: Optional[StrictBool] = Field(default=None, description="True for the system-created \"All Locations\" group (read-only)", alias="isAllLocationsGroup")
     description: Optional[StrictStr] = None
-    group_total: StrictInt = Field(description="Total number of locations in the group (output only)", alias="groupTotal")
+    group_total: Optional[StrictInt] = Field(default=None, description="Total number of locations in the group (output only). Null while membership is still being resolved — e.g. immediately after creating or updating a DYNAMIC group, when systemStatus is PENDING. Populated once systemStatus becomes VALID. ", alias="groupTotal")
+    deleted: Optional[StrictBool] = Field(default=False, description="Soft delete flag (read-only). Deleted groups are excluded from query results by default unless an explicit filter is supplied.")
     eligibility: Optional[Eligibility] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "creationTime", "modificationTime", "brandId", "adAccountId", "name", "groupType", "systemStatus", "rules", "locationIds", "isAllLocationsGroup", "description", "groupTotal", "eligibility"]
+    __properties: ClassVar[List[str]] = ["id", "creationTime", "modificationTime", "brandId", "adAccountId", "name", "groupType", "systemStatus", "rules", "locationIds", "isAllLocationsGroup", "description", "groupTotal", "deleted", "eligibility"]
 
     @field_validator('system_status')
     def system_status_validate_enum(cls, value):
@@ -93,12 +94,14 @@ class LocationGroup(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
             "creation_time",
             "modification_time",
             "group_total",
+            "deleted",
             "additional_properties",
         ])
 
@@ -132,6 +135,16 @@ class LocationGroup(BaseModel):
         if self.modification_time is None and "modification_time" in self.model_fields_set:
             _dict['modificationTime'] = None
 
+        # set to None if group_total (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_total is None and "group_total" in self.model_fields_set:
+            _dict['groupTotal'] = None
+
+        # set to None if deleted (nullable) is None
+        # and model_fields_set contains the field
+        if self.deleted is None and "deleted" in self.model_fields_set:
+            _dict['deleted'] = None
+
         return _dict
 
     @classmethod
@@ -156,7 +169,8 @@ class LocationGroup(BaseModel):
             "locationIds": obj.get("locationIds"),
             "isAllLocationsGroup": obj.get("isAllLocationsGroup"),
             "description": obj.get("description"),
-            "groupTotal": obj.get("groupTotal") if obj.get("groupTotal") is not None else 0,
+            "groupTotal": obj.get("groupTotal"),
+            "deleted": obj.get("deleted") if obj.get("deleted") is not None else False,
             "eligibility": Eligibility.from_dict(obj["eligibility"]) if obj.get("eligibility") is not None else None
         })
         # store additional fields in additional_properties

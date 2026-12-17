@@ -30,9 +30,9 @@ class ImpressionShareTimeRange(BaseModel):
     """
     Time range for impression share queries. Timezone is fixed to UTC.
     """ # noqa: E501
-    start: date = Field(description="Start date in YYYY-MM-DD format.")
-    end: date = Field(description="End date in YYYY-MM-DD format.")
-    time_zone: Optional[StrictStr] = Field(default='UTC', description="Fixed to UTC. Not user-configurable.", alias="timeZone")
+    start: date = Field(description="Start date in YYYY-MM-DD format. Must be on or after 2020-04-12. Must be a Sunday when granularity is WEEKLY_SUN_SAT. ")
+    end: date = Field(description="End date in YYYY-MM-DD format (inclusive). Must not be in the future (UTC). The range may span at most 30 days for DAILY and 28 days for WEEKLY_SUN_SAT. ")
+    time_zone: Optional[StrictStr] = Field(default='UTC', description="Optional. Fixed to UTC; any other value is rejected.", alias="timeZone")
     granularity: StrictStr = Field(description="DAILY: daily aggregation, uses day date field. WEEKLY_SUN_SAT: fixed weekly aggregation (Sunday-Saturday), uses week date field. ")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["start", "end", "timeZone", "granularity"]

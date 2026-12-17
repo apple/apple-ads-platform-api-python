@@ -95,6 +95,8 @@ from apple_ads_platform.models.location_group_response import LocationGroupRespo
 from apple_ads_platform.models.location_group_update import LocationGroupUpdate
 from apple_ads_platform.models.location_query_response import LocationQueryResponse
 from apple_ads_platform.models.location_response import LocationResponse
+from apple_ads_platform.models.low_volume_search_term_query_request import LowVolumeSearchTermQueryRequest
+from apple_ads_platform.models.low_volume_search_term_query_response import LowVolumeSearchTermQueryResponse
 from apple_ads_platform.models.me_response import MeResponse
 from apple_ads_platform.models.negative_keyword_create import NegativeKeywordCreate
 from apple_ads_platform.models.negative_keyword_create_bulk_request import NegativeKeywordCreateBulkRequest
@@ -16423,7 +16425,7 @@ class AppleAdsApi:
     ) -> ImpressionShareQueryResponse:
         """Query app impression share data
 
-        Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC. Maximum **pageSize** is 5000. Maximum **2 sort fields**. 
+        Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  **Timezone** is fixed to UTC. Maximum **pageSize** is 10000. Maximum **2 sort fields**.  **Date range rules** (violations return 400): - DAILY: at most 30 days (start and end inclusive). - WEEKLY_SUN_SAT: at most 28 days (four Sunday–Saturday weeks); start must be a Sunday. - start must be on or after 2020-04-12; end must not be in the future (UTC); start must not be after end.  **Rate limits:** 5 requests per second per user and org; 40 requests per second globally. 
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -16500,7 +16502,7 @@ class AppleAdsApi:
     ) -> ApiResponse[ImpressionShareQueryResponse]:
         """Query app impression share data
 
-        Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC. Maximum **pageSize** is 5000. Maximum **2 sort fields**. 
+        Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  **Timezone** is fixed to UTC. Maximum **pageSize** is 10000. Maximum **2 sort fields**.  **Date range rules** (violations return 400): - DAILY: at most 30 days (start and end inclusive). - WEEKLY_SUN_SAT: at most 28 days (four Sunday–Saturday weeks); start must be a Sunday. - start must be on or after 2020-04-12; end must not be in the future (UTC); start must not be after end.  **Rate limits:** 5 requests per second per user and org; 40 requests per second globally. 
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -16577,7 +16579,7 @@ class AppleAdsApi:
     ) -> RESTResponseType:
         """Query app impression share data
 
-        Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC. Maximum **pageSize** is 5000. Maximum **2 sort fields**. 
+        Retrieve impression share data for promoted apps. Returns paginated JSON results directly (synchronous). Supports DAILY and WEEKLY granularity and two report types via options.impressionShareReportType: FIRST_SLOT (first ad position only) and ALL_SLOTS (all ad positions aggregated).  **Timezone** is fixed to UTC. Maximum **pageSize** is 10000. Maximum **2 sort fields**.  **Date range rules** (violations return 400): - DAILY: at most 30 days (start and end inclusive). - WEEKLY_SUN_SAT: at most 28 days (four Sunday–Saturday weeks); start must be a Sunday. - start must be on or after 2020-04-12; end must not be in the future (UTC); start must not be after end.  **Rate limits:** 5 requests per second per user and org; 40 requests per second globally. 
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -19131,6 +19133,312 @@ class AppleAdsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/keywords/query',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def low_volume_search_term_query(
+        self,
+        x_ap_context: StrictStr,
+        low_volume_search_term_query_request: LowVolumeSearchTermQueryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> LowVolumeSearchTermQueryResponse:
+        """Query app low volume search term data
+
+        Retrieve the weekly Low Volume Search Terms report for one ad account: search terms that the standard search term reports hide because they have fewer than 10 impressions for an ad group on a day. Each row is one search term for one app, country or region and fiscal week (Sunday-Saturday). Only terms that meet the privacy conditions are returned. A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC and **granularity** is WEEKLY_SUN_SAT. A fiscal week is returned when its Sunday falls inside the requested time range, so a partial week at the start of the range is not returned. The time range can span at most 28 days, and **start** can be at most 65 weeks in the past. Maximum **pageSize** is 5000. Maximum **2 sort fields**. Rows are sorted by impressions, highest first, unless sorting is provided. Mandatory fields (always returned): week, promotedObjectId, appName, countryOrRegion, adAccountId, searchTerm, localSpend, impressions, pctLowVolumeImpressions. Optional fields: taps, ttr, tapInstalls, tapInstallRate, cpt, tapInstallCPI. Amounts are in the ad account's currency. 
+
+        :param x_ap_context: (required)
+        :type x_ap_context: str
+        :param low_volume_search_term_query_request: (required)
+        :type low_volume_search_term_query_request: LowVolumeSearchTermQueryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._low_volume_search_term_query_serialize(
+            x_ap_context=x_ap_context,
+            low_volume_search_term_query_request=low_volume_search_term_query_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LowVolumeSearchTermQueryResponse",
+            '400': "Error",
+            '401': "Error",
+            '403': "Error",
+            '404': "Error",
+            '429': "Error",
+            '500': "Error",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def low_volume_search_term_query_with_http_info(
+        self,
+        x_ap_context: StrictStr,
+        low_volume_search_term_query_request: LowVolumeSearchTermQueryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[LowVolumeSearchTermQueryResponse]:
+        """Query app low volume search term data
+
+        Retrieve the weekly Low Volume Search Terms report for one ad account: search terms that the standard search term reports hide because they have fewer than 10 impressions for an ad group on a day. Each row is one search term for one app, country or region and fiscal week (Sunday-Saturday). Only terms that meet the privacy conditions are returned. A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC and **granularity** is WEEKLY_SUN_SAT. A fiscal week is returned when its Sunday falls inside the requested time range, so a partial week at the start of the range is not returned. The time range can span at most 28 days, and **start** can be at most 65 weeks in the past. Maximum **pageSize** is 5000. Maximum **2 sort fields**. Rows are sorted by impressions, highest first, unless sorting is provided. Mandatory fields (always returned): week, promotedObjectId, appName, countryOrRegion, adAccountId, searchTerm, localSpend, impressions, pctLowVolumeImpressions. Optional fields: taps, ttr, tapInstalls, tapInstallRate, cpt, tapInstallCPI. Amounts are in the ad account's currency. 
+
+        :param x_ap_context: (required)
+        :type x_ap_context: str
+        :param low_volume_search_term_query_request: (required)
+        :type low_volume_search_term_query_request: LowVolumeSearchTermQueryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._low_volume_search_term_query_serialize(
+            x_ap_context=x_ap_context,
+            low_volume_search_term_query_request=low_volume_search_term_query_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LowVolumeSearchTermQueryResponse",
+            '400': "Error",
+            '401': "Error",
+            '403': "Error",
+            '404': "Error",
+            '429': "Error",
+            '500': "Error",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def low_volume_search_term_query_without_preload_content(
+        self,
+        x_ap_context: StrictStr,
+        low_volume_search_term_query_request: LowVolumeSearchTermQueryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Query app low volume search term data
+
+        Retrieve the weekly Low Volume Search Terms report for one ad account: search terms that the standard search term reports hide because they have fewer than 10 impressions for an ad group on a day. Each row is one search term for one app, country or region and fiscal week (Sunday-Saturday). Only terms that meet the privacy conditions are returned. A filter on **promotedObjectId** is mandatory. **Timezone** is fixed to UTC and **granularity** is WEEKLY_SUN_SAT. A fiscal week is returned when its Sunday falls inside the requested time range, so a partial week at the start of the range is not returned. The time range can span at most 28 days, and **start** can be at most 65 weeks in the past. Maximum **pageSize** is 5000. Maximum **2 sort fields**. Rows are sorted by impressions, highest first, unless sorting is provided. Mandatory fields (always returned): week, promotedObjectId, appName, countryOrRegion, adAccountId, searchTerm, localSpend, impressions, pctLowVolumeImpressions. Optional fields: taps, ttr, tapInstalls, tapInstallRate, cpt, tapInstallCPI. Amounts are in the ad account's currency. 
+
+        :param x_ap_context: (required)
+        :type x_ap_context: str
+        :param low_volume_search_term_query_request: (required)
+        :type low_volume_search_term_query_request: LowVolumeSearchTermQueryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._low_volume_search_term_query_serialize(
+            x_ap_context=x_ap_context,
+            low_volume_search_term_query_request=low_volume_search_term_query_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LowVolumeSearchTermQueryResponse",
+            '400': "Error",
+            '401': "Error",
+            '403': "Error",
+            '404': "Error",
+            '429': "Error",
+            '500': "Error",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _low_volume_search_term_query_serialize(
+        self,
+        x_ap_context,
+        low_volume_search_term_query_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_ap_context is not None:
+            _header_params['X-Ap-Context'] = x_ap_context
+        # process the form parameters
+        # process the body parameter
+        if low_volume_search_term_query_request is not None:
+            _body_params = low_volume_search_term_query_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/insights/apps/searchterm-low-volume/query',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -24344,7 +24652,7 @@ class AppleAdsApi:
     ) -> LocationGroupQueryResponse:
         """Query Location Groups
 
-        Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
+        Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag. Defaults to `false` unless an explicit filter is supplied | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -24421,7 +24729,7 @@ class AppleAdsApi:
     ) -> ApiResponse[LocationGroupQueryResponse]:
         """Query Location Groups
 
-        Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
+        Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag. Defaults to `false` unless an explicit filter is supplied | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -24498,7 +24806,7 @@ class AppleAdsApi:
     ) -> RESTResponseType:
         """Query Location Groups
 
-        Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
+        Retrieves a list of location groups based on filtering, sorting, and pagination criteria. Using `\"fields\": [\"providerObjectId\"]` returns a validation error. Filtering on `id` matches the Business Connect provider object ID.  ### Supported Filter Fields | Field | Type | Operators | Notes | |-------|------|-----------|-------| | `id` | string | EQUALS, IN | Maps to provider object ID | | `name` | string | EQUALS, CONTAINS | Group name | | `brandId` | string | EQUALS | Parent brand | | `businessOrgId` | string | EQUALS | Parent org | | `groupType` | string (enum) | EQUALS, IN | STATIC or DYNAMIC | | `deleted` | boolean | EQUALS | Soft-delete flag. Defaults to `false` unless an explicit filter is supplied | | `isAllLocationsGroup` | boolean | EQUALS | All-locations flag | | `eligibility.status` | string (enum) | EQUALS, IN | Eligibility status | | `eligibility.blockedGroups.supplyPlacement` | string | CONTAINS_ANY | Blocked placement | | `eligibility.blockedGroups.countryOrRegion` | string | CONTAINS_ANY | Blocked country | | `eligibility.allowedGroups.supplyPlacement` | string | CONTAINS_ANY | Allowed placement | | `eligibility.allowedGroups.countryOrRegion` | string | CONTAINS_ANY | Allowed country | 
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -26792,7 +27100,7 @@ class AppleAdsApi:
     ) -> RecommendationQueryTargetCpaSuggestionResponse:
         """Query target CPA suggestion
 
-        Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countryOrRegion` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
+        Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countriesOrRegions` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -26869,7 +27177,7 @@ class AppleAdsApi:
     ) -> ApiResponse[RecommendationQueryTargetCpaSuggestionResponse]:
         """Query target CPA suggestion
 
-        Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countryOrRegion` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
+        Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countriesOrRegions` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
 
         :param x_ap_context: (required)
         :type x_ap_context: str
@@ -26946,7 +27254,7 @@ class AppleAdsApi:
     ) -> RESTResponseType:
         """Query target CPA suggestion
 
-        Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countryOrRegion` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
+        Retrieve the suggested Target CPA bid for a new Max Conversions campaign on the App Store. The suggestion is the maximum tap-install CPI across the requested countries or regions that have at least 10 installs in the last 28 days.           **Required Filters:**          - `promotedObjectId` (single numeric app ID, `EQUALS`)          - `promotedObjectType` (`EQUALS` `APPSTORE_APP`)           **Optional Filters:**          - `countriesOrRegions` (one or more ISO country/region codes). When omitted, all countries or regions with eligible install volume are considered.           Rate limited to 5 QPS per (user, organization).          
 
         :param x_ap_context: (required)
         :type x_ap_context: str

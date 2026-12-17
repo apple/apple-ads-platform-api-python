@@ -293,6 +293,14 @@ __all__ = [
     "LocationGroupUpdate",
     "LocationQueryResponse",
     "LocationResponse",
+    "LowVolumeSearchTermField",
+    "LowVolumeSearchTermGranularity",
+    "LowVolumeSearchTermQueryRequest",
+    "LowVolumeSearchTermQueryResponse",
+    "LowVolumeSearchTermResultContainer",
+    "LowVolumeSearchTermRow",
+    "LowVolumeSearchTermTimeRange",
+    "LowVolumeSearchTermTimeZone",
     "Me",
     "MeResponse",
     "Money",
@@ -369,7 +377,6 @@ __all__ = [
     "RegulationResponseValue",
     "RegulationType",
     "RejectionReasonResponse",
-    "ReportingAdChannelType",
     "ReportingAdGroupMin",
     "ReportingBidStrategy",
     "ReportingBillingEvent",
@@ -690,6 +697,14 @@ from apple_ads_platform.models.location_group_type import LocationGroupType as L
 from apple_ads_platform.models.location_group_update import LocationGroupUpdate as LocationGroupUpdate
 from apple_ads_platform.models.location_query_response import LocationQueryResponse as LocationQueryResponse
 from apple_ads_platform.models.location_response import LocationResponse as LocationResponse
+from apple_ads_platform.models.low_volume_search_term_field import LowVolumeSearchTermField as LowVolumeSearchTermField
+from apple_ads_platform.models.low_volume_search_term_granularity import LowVolumeSearchTermGranularity as LowVolumeSearchTermGranularity
+from apple_ads_platform.models.low_volume_search_term_query_request import LowVolumeSearchTermQueryRequest as LowVolumeSearchTermQueryRequest
+from apple_ads_platform.models.low_volume_search_term_query_response import LowVolumeSearchTermQueryResponse as LowVolumeSearchTermQueryResponse
+from apple_ads_platform.models.low_volume_search_term_result_container import LowVolumeSearchTermResultContainer as LowVolumeSearchTermResultContainer
+from apple_ads_platform.models.low_volume_search_term_row import LowVolumeSearchTermRow as LowVolumeSearchTermRow
+from apple_ads_platform.models.low_volume_search_term_time_range import LowVolumeSearchTermTimeRange as LowVolumeSearchTermTimeRange
+from apple_ads_platform.models.low_volume_search_term_time_zone import LowVolumeSearchTermTimeZone as LowVolumeSearchTermTimeZone
 from apple_ads_platform.models.me import Me as Me
 from apple_ads_platform.models.me_response import MeResponse as MeResponse
 from apple_ads_platform.models.money import Money as Money
@@ -766,7 +781,6 @@ from apple_ads_platform.models.regulation_response_update import RegulationRespo
 from apple_ads_platform.models.regulation_response_value import RegulationResponseValue as RegulationResponseValue
 from apple_ads_platform.models.regulation_type import RegulationType as RegulationType
 from apple_ads_platform.models.rejection_reason_response import RejectionReasonResponse as RejectionReasonResponse
-from apple_ads_platform.models.reporting_ad_channel_type import ReportingAdChannelType as ReportingAdChannelType
 from apple_ads_platform.models.reporting_ad_group_min import ReportingAdGroupMin as ReportingAdGroupMin
 from apple_ads_platform.models.reporting_bid_strategy import ReportingBidStrategy as ReportingBidStrategy
 from apple_ads_platform.models.reporting_billing_event import ReportingBillingEvent as ReportingBillingEvent

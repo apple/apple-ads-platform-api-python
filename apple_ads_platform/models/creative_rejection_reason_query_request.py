@@ -19,8 +19,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from apple_ads_platform.models.query_filter import QueryFilter
 from apple_ads_platform.models.query_pagination import QueryPagination
 from apple_ads_platform.models.query_sort import QuerySort
@@ -32,11 +33,12 @@ class CreativeRejectionReasonQueryRequest(BaseModel):
     """
     CreativeRejectionReasonQueryRequest
     """ # noqa: E501
+    fields: Optional[Annotated[List[StrictStr], Field(min_length=0)]] = None
     filters: Optional[List[QueryFilter]] = None
     sorting: Optional[List[QuerySort]] = None
     pagination: Optional[QueryPagination] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["filters", "sorting", "pagination"]
+    __properties: ClassVar[List[str]] = ["fields", "filters", "sorting", "pagination"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +103,11 @@ class CreativeRejectionReasonQueryRequest(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if fields (nullable) is None
+        # and model_fields_set contains the field
+        if self.fields is None and "fields" in self.model_fields_set:
+            _dict['fields'] = None
+
         # set to None if filters (nullable) is None
         # and model_fields_set contains the field
         if self.filters is None and "filters" in self.model_fields_set:
@@ -123,6 +130,7 @@ class CreativeRejectionReasonQueryRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "fields": obj.get("fields"),
             "filters": [QueryFilter.from_dict(_item) for _item in obj["filters"]] if obj.get("filters") is not None else None,
             "sorting": [QuerySort.from_dict(_item) for _item in obj["sorting"]] if obj.get("sorting") is not None else None,
             "pagination": QueryPagination.from_dict(obj["pagination"]) if obj.get("pagination") is not None else None

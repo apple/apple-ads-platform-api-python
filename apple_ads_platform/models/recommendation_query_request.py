@@ -19,7 +19,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from apple_ads_platform.models.recommendation_filter_condition import RecommendationFilterCondition
 from apple_ads_platform.models.recommendation_query_request_pagination import RecommendationQueryRequestPagination
@@ -35,8 +35,9 @@ class RecommendationQueryRequest(BaseModel):
     pagination: Optional[RecommendationQueryRequestPagination] = None
     sorting: Optional[List[RecommendationSorting]] = Field(default=None, description="Sort order for results (multiple fields supported)")
     filters: Optional[List[RecommendationFilterCondition]] = Field(default=None, description="Filter conditions (promotedObjectId and promotedObjectType are REQUIRED)")
+    fields: Optional[List[StrictStr]] = Field(default=None, description="Optional field selection to reduce response payload")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["pagination", "sorting", "filters"]
+    __properties: ClassVar[List[str]] = ["pagination", "sorting", "filters", "fields"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -115,7 +116,8 @@ class RecommendationQueryRequest(BaseModel):
         _obj = cls.model_validate({
             "pagination": RecommendationQueryRequestPagination.from_dict(obj["pagination"]) if obj.get("pagination") is not None else None,
             "sorting": [RecommendationSorting.from_dict(_item) for _item in obj["sorting"]] if obj.get("sorting") is not None else None,
-            "filters": [RecommendationFilterCondition.from_dict(_item) for _item in obj["filters"]] if obj.get("filters") is not None else None
+            "filters": [RecommendationFilterCondition.from_dict(_item) for _item in obj["filters"]] if obj.get("filters") is not None else None,
+            "fields": obj.get("fields")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
