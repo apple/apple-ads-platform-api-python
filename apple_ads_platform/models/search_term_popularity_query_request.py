@@ -33,7 +33,7 @@ class SearchTermPopularityQueryRequest(BaseModel):
     """
     Request body for the search term popularity query endpoint. Timezone is fixed to UTC. 
     """ # noqa: E501
-    fields: List[StrictStr] = Field(description="Fields to include in each response row. Mandatory fields (countryOrRegion, genre, searchTerm, and the date field for the selected granularity) are always returned regardless of this array. Optional fields: rankInGenre, searchPopularityInGenre, searchPopularity1to100, searchPopularity1to5. ")
+    fields: Optional[List[StrictStr]] = Field(default=None, description="Fields to include in each response row. Mandatory fields (countryOrRegion, genre, searchTerm, and the date field for the selected granularity) are always returned regardless of this array. Optional fields: rankInGenre, searchPopularityInGenre, searchPopularity1to100, searchPopularity1to5. ")
     filters: Optional[List[Filter]] = Field(default=None, description="Filter conditions to narrow results.")
     sorting: Optional[List[Sorting]] = Field(default=None, description="Sort criteria. Maximum 2 sort fields. Default genre ASC, rankInGenre ASC.")
     time_range: SearchTermPopularityTimeRange = Field(alias="timeRange")
@@ -44,6 +44,9 @@ class SearchTermPopularityQueryRequest(BaseModel):
     @field_validator('fields')
     def fields_validate_enum(cls, value):
         """Validates the enum"""
+        if value is None:
+            return value
+
         for i in value:
             if i not in set(['countryOrRegion', 'genre', 'searchTerm', 'rankInGenre', 'searchPopularityInGenre', 'searchPopularity1to100', 'searchPopularity1to5', 'unknown_default_open_api']):
                 raise ValueError("each list item must be one of ('countryOrRegion', 'genre', 'searchTerm', 'rankInGenre', 'searchPopularityInGenre', 'searchPopularity1to100', 'searchPopularity1to5', 'unknown_default_open_api')")
